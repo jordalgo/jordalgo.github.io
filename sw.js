@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jordanromedotcom-v3';
+const CACHE_NAME = 'jordanromedotcom-v4';
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -20,15 +20,12 @@ self.addEventListener('install', e => {
         '/library/images/bgs/map-big.png',
         '/library/images/bgs/texture1.jpg',
         '/library/images/bgs/texture-dark1.jpg',
-        '/library/images/bgs/nav-gradient1.png',
-        '/library/images/bgs/nav-gradient-big.png',
         '/library/images/bgs/white-dot-border.png',
         '/library/images/bgs/gray-dot-border.png',
         '/library/images/bgs/gray-dot-border-horz.png',
         '/library/images/bgs/orange-dot-bg.png',
         '/library/images/bgs/social-sprite-small2.png',
-        '/library/images/bgs/social-sprite-medium2.png',
-        '/library/images/bgs/social-sprite-big2.png'
+        '/library/images/bgs/social-sprite-medium2.png'
       ].map(url => new Request(url, { cache: 'reload' })))
       .then(() => self.skipWaiting());
     })

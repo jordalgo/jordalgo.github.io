@@ -5,10 +5,10 @@
 	position: fixed;
 	bottom: 0px;
 	left: 0px;
-	background-image: url("@{imageLocation}/bgs/nav-gradient1.png");
-	background-repeat: repeat-x;
+	// Vertical dark fade, slightly see-through
+	background-image: linear-gradient(to bottom, rgba(51, 51, 51, 0.9), rgba(15, 15, 15, 0.9));
 	z-index: 100;
-	font-size: 180%;
+	font-size: 140%;
 	letter-spacing: 1px;
 	display: flex;
 	flex-wrap: wrap;
@@ -17,23 +17,23 @@
 	.social-tab {
 		width: 25%;
 		display: block;
-		height: 73px;
+		height: 50px;
 		background-image: url("@{imageLocation}/bgs/white-dot-border.png");
 		background-repeat: repeat-y;
 		background-position: right;
 		text-align: center;
-		padding-top: 14px;
+		padding-top: 8px;
 		color: #ee5408;
 		font-weight: 700;
 
-		.white { 
-			font-size: 80%; 
-			color: #fff; 
+		.white {
+			font-size: 80%;
+			color: #fff;
 			font-weight: normal;
 		}
 
-		.sub { 
-			display: block; 
+		.sub {
+			display: block;
 			color: #eee;
 			font-size: 46%;
 			letter-spacing: normal;
@@ -58,15 +58,15 @@
 		background-image: none;
 
 		.social-icons {
-			width: 240px;
-			height: 57px;
+			width: 192px;
+			height: 48px;
 			margin: 0 auto;
 			display: flex;
 
 			a {
-				width: 60px;
-				height: 57px;
-				background-image: url("@{imageLocation}/bgs/social-sprite-medium2.png");
+				width: 48px;
+				height: 48px;
+				background-image: url("@{imageLocation}/bgs/social-sprite-small2.png");
 				background-repeat: no-repeat;
 				background-position: top left;
 				text-indent: -9999px;
@@ -75,17 +75,22 @@
 
 			a:hover { background-color: transparent; }
 
-			#facebook:hover { background-position: left @socialBgPos; }
-			#linkedin { background-position: -60px top; }
-			#linkedin:hover { background-position: -60px @socialBgPos; }
-			#twitter { background-position: -120px top; }
-			#twitter:hover { background-position: -120px @socialBgPos; }
-			#github { background-position: -180px top; }
-			#github:hover { background-position: -180px @socialBgPos; }
+			#facebook:hover { background-position: left (@socialBgPos + 10); }
+			#linkedin { background-position: -48px top; }
+			#linkedin:hover { background-position: -48px (@socialBgPos + 10); }
+			#twitter { background-position: -96px top; }
+			#twitter:hover { background-position: -96px (@socialBgPos + 10); }
+			#github { background-position: -144px top; }
+			#github:hover { background-position: -144px (@socialBgPos + 10); }
 		}
 	} //.social-tab
 
-	#mobile-social-button, 
+	.social-tab {
+		height: 54px;
+		padding-top: 6px;
+	}
+
+	#mobile-social-button,
 	#ms-container {
 		display: none;
 	}
@@ -99,37 +104,37 @@ Large Screen Resolutions
 */
 
 @media (min-width: 1450px) {
-		
+
 	.access {
-		background-image: url("@{imageLocation}/bgs/nav-gradient-big.png");
+		font-size: 150%;
 
 		a {
-			height: 93px;
-			padding-top: 20px;
+			height: 64px;
+			padding-top: 10px;
 		}
 
-		.social-tab { 
-			height: 88px;
-			padding-top: 25px;
+		.social-tab {
+			height: 68px;
+			padding-top: 10px;
 
 			.social-icons {
-				width: 260px;
-				height: 64px;
+				width: 240px;
+				height: 57px;
 
 				a {
-					width: 65px;
-					height: 64px;
-					background-image: url("@{imageLocation}/bgs/social-sprite-big2.png");
+					width: 60px;
+					height: 57px;
+					background-image: url("@{imageLocation}/bgs/social-sprite-medium2.png");
 					padding-top: 0px;
 				}
 
-				#facebook:hover { background-position: left (@socialBgPos - 6); }
-				#linkedin { background-position: -65px top; }
-				#linkedin:hover { background-position: -65px (@socialBgPos - 6); }
-				#twitter { background-position: -130px top; }
-				#twitter:hover { background-position: -130px (@socialBgPos - 6); }
-				#github { background-position: -195px top; }
-				#github:hover { background-position: -195px (@socialBgPos - 6); }
+				#facebook:hover { background-position: left @socialBgPos; }
+				#linkedin { background-position: -60px top; }
+				#linkedin:hover { background-position: -60px @socialBgPos; }
+				#twitter { background-position: -120px top; }
+				#twitter:hover { background-position: -120px @socialBgPos; }
+				#github { background-position: -180px top; }
+				#github:hover { background-position: -180px @socialBgPos; }
 
 			}
 		} //.social-tab
@@ -143,40 +148,42 @@ Tablets
 @media (min-width: 768px) and (max-width: 979px) {
 
 	.access {
-		font-size: 190%;
+		font-size: 150%;
 
 		a {
-			height: 56px;
-			padding-top: 12px;
+			height: 42px;
+			padding-top: 6px;
 
-			.sub { 
+			.sub {
 				font-size: 56%;
 				padding-top: 2px;
 			}
 		}
 
 		.social-tab {
-			padding-top: 11px;
-			height: 57px;
+			padding-top: 6px;
+			height: 46px;
 
 			.social-icons {
-				width: 192px;
-				height: 48px;
+				width: 160px;
+				height: 40px;
 
+				// Small sprite scaled from 48px to 40px icons
 				a {
-					width: 48px;
-					height: 48px;
+					width: 40px;
+					height: 40px;
 					padding-top: 0px;
 					background-image: url("@{imageLocation}/bgs/social-sprite-small2.png");
+					background-size: 164px 80px;
 				}
 
-				#facebook:hover { background-position: left (@socialBgPos + 10); }
-				#linkedin { background-position: -48px top; }
-				#linkedin:hover { background-position: -48px (@socialBgPos + 10); }
-				#twitter { background-position: -96px top; }
-				#twitter:hover { background-position: -96px (@socialBgPos + 10); }
-				#github { background-position: -144px top; }
-				#github:hover { background-position: -144px (@socialBgPos + 10); }
+				#facebook:hover { background-position: left -40px; }
+				#linkedin { background-position: -40px top; }
+				#linkedin:hover { background-position: -40px -40px; }
+				#twitter { background-position: -80px top; }
+				#twitter:hover { background-position: -80px -40px; }
+				#github { background-position: -120px top; }
+				#github:hover { background-position: -120px -40px; }
 
 			}
 		} //.social-tab
@@ -189,8 +196,8 @@ Phones
 
 @media (max-width: 767px) {
 
-	.access { 
-		background-image: none; 
+	.access {
+		background-image: none;
 		background-color: #333;
 		height: auto;
 		overflow: hidden;
@@ -206,14 +213,14 @@ Phones
 			.white,
 			.sub { display: none; }
 		}
-		
+
 		a:hover,
 		.current-section {
 			background-color: #333;
 			text-decoration: none;
 		}
 
-		#ms-container, 
+		#ms-container,
 		#mobile-social-button { display: block; background-image: none; }
 
 		.mobile-social-tab {
@@ -239,9 +246,9 @@ Phones
 			#contact-tab { background-image: none; }
 			#mobile-social-button { display: none; }
 
-			.social-tab { 
+			.social-tab {
 				text-align: center;
-				display: block; 
+				display: block;
 				width: 100%;
 				border-top: 1px dotted #fff;
 			}
