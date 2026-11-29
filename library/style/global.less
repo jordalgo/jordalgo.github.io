@@ -10,42 +10,58 @@
     font-style: normal;
 }
 
-html { 
+html {
 	font-size: 100%;
-	font-family: 'Alegreya', Georgia, "Times New Roman", Times, serif;
+	font-family: 'Alegreya Sans', "Helvetica Neue", Arial, sans-serif;
 	height: 100%;
 }
 
-body { 
+// A white layer over texture1.jpg fades it toward the white background.
+// Texture opacity = 1 - @textureFade (0.5 = texture at 50%; 0 = original).
+@textureFade: 0.5;
+
+.faded-texture() {
+	background-image:
+		linear-gradient(rgba(255, 255, 255, @textureFade), rgba(255, 255, 255, @textureFade)),
+		url("@{imageLocation}/bgs/texture1.jpg");
+	background-repeat: repeat;
+}
+
+body {
 	color: #0a1517;
-	background-color: #fff; 
-	background-image: url("@{imageLocation}/bgs/texture1.jpg"); 
-	background-repeat: repeat; 
+	background-color: #fff;
+	// .faded-texture();
 	height: 100%;
 	.zeroed;
 }
 
-a { 
+a {
 	color: @linkColor;
 	text-decoration: none;
-	.zeroed; 
+	.zeroed;
 }
 
 a:visited { color: #943303; }
-a:hover { background-color: @linkColor; color: #fff; outline: 0; } 
+a:hover { background-color: @linkColor; color: #fff; outline: 0; }
 a:active { outline: 0; }
 
 span.orange { color: @linkColor; }
 
-h1 { 
+// Alegreya for display text; Alegreya Sans (on html) for body copy.
+h1, h2, h3, h4, h5, h6,
+.access {
+	font-family: 'Alegreya', Georgia, "Times New Roman", Times, serif;
+}
+
+h1 {
 	font-size: 1.6em;
 }
 
-h3 { 
+h3 {
 	font-size: 500%;
 	color: #000000;
 	text-transform: lowercase;
-	opacity: 0.2;
+	opacity: 0.4;
 	font-weight: 900;
 	margin: 0px 0px 2% 0px;
 	padding: 0px;
@@ -63,8 +79,7 @@ h6 {
 
 .container {
 	width: 100%;
-	background-image: url("@{imageLocation}/bgs/texture1.jpg"); 
-	background-repeat: repeat;
+	// .faded-texture();
 	background-color: #FFFFFF;
 	z-index: 50;
 	position: relative;
@@ -82,6 +97,11 @@ h6 {
 	font-size: 140%;
 	font-weight: 900;
 	float: right;
+}
+
+p.intro {
+	font-size: 140%;
+	line-height: 160%;
 }
 
 /*
@@ -119,7 +139,7 @@ Screen Readers
 	color: #0a1517;
 }
 
-:-ms-input-placeholder {  
+:-ms-input-placeholder {
 	color: #0a1517;
 }
 

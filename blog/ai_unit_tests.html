@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jordan Rome - Software Developer</title>
+<meta name="keywords" content="new york, software, coding, kernel" />
+<meta name="viewport" content="width=device-width" initial-scale=1.0; maximum-scale=1.0; user-scalable=0; />
+<meta content="application/xhtml+xml; charset=utf-8" http-equiv="content-type"../>
+
+<!-- Web Application Manifest -->
+<link rel="manifest" href="../manifest.json">
+
+<!-- Add to homescreen for Chrome on Android -->
+<meta name="application-name" content="Jordan Rome">
+<link rel="icon" type="image/png" href="../favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="../favicon-16x16.png" sizes="16x16">
+
+<!-- Add to homescreen for Safari on iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Jordan Rome">
+<link rel="apple-touch-icon" sizes="120x120" href="../apple-touch-icon.png">
+<link rel="mask-icon" href="../safari-pinned-tab.svg" color="#ee5408">
+
+<!-- Tile icon for Win8 (144x144 + tile color) -->
+<meta name="msapplication-TileImage" content="../mstile-150x150.png">
+<meta name="msapplication-TileColor" content="#ee5408">
+
+<!-- Color the status bar on mobile devices (orange) -->
+<meta name="theme-color" content="#ee5408">
+
+<link rel="profile" href="https://gmpg.org/xfn/11" />
+<link href='https://fonts.googleapis.com/css?family=Alegreya:400,900,700|Alegreya+Sans:400,400italic,700,700italic' rel='stylesheet' type='text/css'>
+<link rel="stylesheet prefetch" type="text/css" media="all" href="../library/build/style.css" />
+<link rel="prefetch" href="../library/images/cover-image6.jpg">
+<!--<script>document.createElement( "picture" );</script>-->
+<!--<script src="../library/scripts/vendor/picturefill.min.js"></script>-->
+</head>
+<body id="jrbody">
+    <h1 class="assistive-text">Jordan Rome, Software Developer</h1>
+    <nav class="access" role="navigation">
+    <h3 class="assistive-text">Main Menu</h3>
+    <div class="skip-link"><a class="assistive-text" href="#content" title="skip content">skip to content</a></div>
+    <a id="about-tab" href="blog.html"><span class="white">my</span> thoughts<span class="sub">ok, ok it's a blog</span></a>
+    <a id="work-tab" href="../index.html#my-work"><span class="white">os</span> work <span class="sub">current open source projects</span></a>
+    <a id="contact-tab" class="go-contact" href="../index.html#contact-me"><span class="white">make</span> contact<span class="sub">got a project in mind?</span></a>
+    <a id="mobile-social-button">social</a>
+    <div class="social-tab">
+        <div class="social-icons">
+            <a href="http://www.facebook.com/people/Jordan-Rome/28601117" id="facebook">facebook</a>
+            <a href="http://www.linkedin.com/pub/jordan-rome/30/bb5/147" id="linkedin">linkedin</a>
+            <a href="http://twitter.com/Jordalgo" id="twitter">twitter</a>
+            <a href="https://github.com/jordalgo" id="github">Git Hub</a>
+         </div>
+    </div>
+</nav>
+
+    <div class="logo-container">
+        <a id="logo" href="../index.html#jrbody" class="totop" title="Back to the top">JR Logo</a>
+    </div>
+
+    <div class="container blog">
+        <section class="content content-intro">
+    <div class="col left">
+      <h3>Unit Tests in the Age of LLMs</h3>
+         <p class="blog-date">11.29.2026</p>
+
+        <p class="intro">Unit tests used to be my friend. Now I look at them a bit askance (askew?) like they’ve started to do something or represent. It reminds me of a friend of mine in college who joined a fraternity. I didn’t think WE were the people who joined fraternities.</p>
+      </div>
+      </section>
+        <section class="content">
+    <div class="col left">
+
+
+ <p>Why does it seem like unit tests have joined a fraternity? It’s because they’re written by LLMs, run by LLMs, and are changed, ever so easily, by LLMs. Unit tests and, perhaps, integration tests exist as a backstop to prevent unexpected changes in functionality or as a means to validate expected behavior. I’ve lost track of how many times unit tests have saved me from introducing some broken code into production or even resulted in me completely re-thinking my implementation strategy/API when I started to write the tests for it. They force you to be the consumer/user for the thing you’re building, which is a great exercise in a critical part of the process.</p>
+
+ <p>These days with LLMs writing much of our code including unit tests they feel like they’re losing value. I still have the option of reading all the generated unit tests when a PR is opened and a lot of the times I try because, oof, LLMs are still not great at this. They write a lot of superfluous tests, tests that test the library that my function is calling, tests that are not separated, don’t tell a story, the list goes on and on. Many of the comments I have on people’s PRs these days are complaining about the unit tests but it is exhausting reading all of these because ultimately unit tests are boring boilerplate - and they should be! It is the code-spec for the behavior but as they become more poorly written, more ubiquitous in a bad way, AND because the LLMs are so good just changing them they’re stock is feeling bearish.</p>
+
+<p>Back in the day, like a year ago, when I made a change and the unit tests failed in CI, I would simultaneously think “ah crap, I missed something” and “phew, glad that test was there to catch it”. LLMs writing my code now almost never fail a unit test in the same way - they are running them with a subagent in the background and either updating their code or changing the test.</p>
+
+<p>I guarantee that if meat-proxy engineers are not reading their LLM generated code, they are reading their LLM generated tests even less. YET reviewer LLMs will often complain if a change doesn’t have added unit tests, which tickles me a bit like when my dog, Turkey, growls at his own tail. If the generated code is so trivial and throwaway then what is the point of the unit tests? In certain projects LLMs are smart enough to recognize if changing behavior and the subsequent unit test change results in a backward compatibility break and will flag this to the human or non-human orchestrator. But there are a lot of projects where this doesn’t matter and for these LLM generated unit tests feel especially ridiculous like a clock in hell. If the intention is for unit tests to be the spec and the guide for which LLMs generate the production code then they should be much less shitty than they are and we should be reviewing them and using them a lot more as the specs for “spec driven development” instead of shitty natural language.</p>
+    </div>
+    <div class="col right">
+        <h4>Archive</h4>
+        <div class="sidebox">
+            <p>There will be more here when I actually write stuff</p>
+        </div>
+    </div>
+    <a class="to-top" href="#jrbody">Back to Top</a>
+</section>
+    </div>
+
+
+
+
+    <script src="../library/build/main.js"></script>
+    <script>
+      // The service worker serves cached files first, so keep it off in local dev.
+      if('serviceWorker' in navigator && location.hostname === 'localhost') {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          registrations.forEach(function(registration) { registration.unregister(); });
+        });
+      } else if('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+        .then(function(registration) {
+          console.log('Service Worker Registered');
+        });
+
+        navigator.serviceWorker.ready.then(function(registration) {
+          console.log('Service Worker Ready');
+        });
+      }
+    </script>
+</body>
+</html>

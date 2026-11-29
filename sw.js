@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jordanromedotcom-v4';
+const CACHE_NAME = 'jordanromedotcom-v5';
 
 self.addEventListener('install', e => {
   e.waitUntil(

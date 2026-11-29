@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jordan Rome - Software Developer</title>
+<meta name="keywords" content="new york, software, coding, kernel" />
+<meta name="viewport" content="width=device-width" initial-scale=1.0; maximum-scale=1.0; user-scalable=0; />
+<meta content="application/xhtml+xml; charset=utf-8" http-equiv="content-type"../>
+
+<!-- Web Application Manifest -->
+<link rel="manifest" href="../manifest.json">
+
+<!-- Add to homescreen for Chrome on Android -->
+<meta name="application-name" content="Jordan Rome">
+<link rel="icon" type="image/png" href="../favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="../favicon-16x16.png" sizes="16x16">
+
+<!-- Add to homescreen for Safari on iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Jordan Rome">
+<link rel="apple-touch-icon" sizes="120x120" href="../apple-touch-icon.png">
+<link rel="mask-icon" href="../safari-pinned-tab.svg" color="#ee5408">
+
+<!-- Tile icon for Win8 (144x144 + tile color) -->
+<meta name="msapplication-TileImage" content="../mstile-150x150.png">
+<meta name="msapplication-TileColor" content="#ee5408">
+
+<!-- Color the status bar on mobile devices (orange) -->
+<meta name="theme-color" content="#ee5408">
+
+<link rel="profile" href="https://gmpg.org/xfn/11" />
+<link href='https://fonts.googleapis.com/css?family=Alegreya:400,900,700|Alegreya+Sans:400,400italic,700,700italic' rel='stylesheet' type='text/css'>
+<link rel="stylesheet prefetch" type="text/css" media="all" href="../library/build/style.css" />
+<link rel="prefetch" href="../library/images/cover-image6.jpg">
+<!--<script>document.createElement( "picture" );</script>-->
+<!--<script src="../library/scripts/vendor/picturefill.min.js"></script>-->
+</head>
+<body id="jrbody">
+    <h1 class="assistive-text">Jordan Rome, Software Developer</h1>
+    <nav class="access" role="navigation">
+    <h3 class="assistive-text">Main Menu</h3>
+    <div class="skip-link"><a class="assistive-text" href="#content" title="skip content">skip to content</a></div>
+    <a id="about-tab" href="blog.html"><span class="white">my</span> thoughts<span class="sub">ok, ok it's a blog</span></a>
+    <a id="work-tab" href="../index.html#my-work"><span class="white">os</span> work <span class="sub">current open source projects</span></a>
+    <a id="contact-tab" class="go-contact" href="../index.html#contact-me"><span class="white">make</span> contact<span class="sub">got a project in mind?</span></a>
+    <a id="mobile-social-button">social</a>
+    <div class="social-tab">
+        <div class="social-icons">
+            <a href="http://www.facebook.com/people/Jordan-Rome/28601117" id="facebook">facebook</a>
+            <a href="http://www.linkedin.com/pub/jordan-rome/30/bb5/147" id="linkedin">linkedin</a>
+            <a href="http://twitter.com/Jordalgo" id="twitter">twitter</a>
+            <a href="https://github.com/jordalgo" id="github">Git Hub</a>
+         </div>
+    </div>
+</nav>
+
+    <div class="logo-container">
+        <a id="logo" href="../index.html#jrbody" class="totop" title="Back to the top">JR Logo</a>
+    </div>
+
+    <div class="container about-me">
+        <section id="about-me" class="content">
+    <h3 id="about-me-header">Jordan's <span class="orange">Thoughts</span></h3>
+    <div class="col left">
+        <p>My rambling thoughts on software development, programming languages, observability, BPF, and other random things.</p>
+        <ul>
+          <li><a href="/blog/2026_12_02_anthropic_code_reviews.html" title="A Reaction to How Anthropic Does Code Review">2026.12.02 - A Reaction to How Anthropic Does Code Review</a></li>
+        </ul>
+    </div>
+    <div class="col right">
+        <h4>Archive</h4>
+        <div class="sidebox">
+            <p>There will be more here when I actually write stuff</p>
+        </div>
+    </div>
+    <a class="to-top" href="#jrbody">Back to Top</a>
+</section>
+    </div>
+
+
+
+
+    <script src="../library/build/main.js"></script>
+    <script>
+      // The service worker serves cached files first, so keep it off in local dev.
+      if('serviceWorker' in navigator && location.hostname === 'localhost') {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          registrations.forEach(function(registration) { registration.unregister(); });
+        });
+      } else if('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+        .then(function(registration) {
+          console.log('Service Worker Registered');
+        });
+
+        navigator.serviceWorker.ready.then(function(registration) {
+          console.log('Service Worker Ready');
+        });
+      }
+    </script>
+</body>
+</html>

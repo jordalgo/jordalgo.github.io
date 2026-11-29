@@ -15,7 +15,7 @@ Requires Node.js 20+.
 
 `npm run dev`
 
-Watches `library/scripts` and `library/style`, rebuilds on change, and serves the site at http://localhost:8080.
+Watches `library/scripts` and `library/style`, rebuilds on change, and serves the site at http://localhost:8080. Remember to disable service workers on refresh on re-load.
 
 ## Build
 

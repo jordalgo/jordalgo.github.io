@@ -1,7 +1,9 @@
 .about-me {
 
 	#about-me-header {
-		opacity: 0.8;
+		opacity: 1;
+		padding-top: 100px;
+		margin-bottom: 1%;
 	}
 
 	.signature {
@@ -21,7 +23,7 @@
 
 	.content {
 
-		padding-top: 100px;
+		padding-top: 0px;
 
 		.left {
 			width: 66%;
@@ -30,12 +32,7 @@
 			background-image: url("@{imageLocation}/bgs/gray-dot-border.png");
 			background-repeat: repeat-y;
 			background-position: top right;
-			font-size: 110%;
-
-			p.intro {
-				font-size: 150%;
-				padding: 0px 0px 10px 0px;
-			}
+			font-size: 100%;
 		} //.left
 
 		.right {
@@ -50,9 +47,18 @@
 			}
 
 			.resume {
-				font-size: 180%;
+				font-size: 140%;
 				font-weight: bold;
 				letter-spacing: 1px;
+			}
+
+			h4 {
+				padding: 0px;
+				margin: 0px 0px 10px 0px;
+				font-size: 190%;
+				text-transform: lowercase;
+				color: #404040;
+				opacity: 0.7;
 			}
 
 			.sidebox {
@@ -65,21 +71,20 @@
 				font-size: 90%;
 				line-height: 180%;
 
-				h4 {
-					padding: 0px;
-					margin: 0px 0px 10px 0px;
-					font-size: 190%;
-					text-transform: lowercase;
-					color: #404040;
-					opacity: 0.7;
-				}
-
 				p { padding: 0px 0px 0px 0px; margin: 0px; }
 			}
 
 		} //.right
 
 	} //.content
+
+	 .content-intro {
+        padding-bottom: 0px;
+
+        .left {
+            background-image: none;
+        }
+    }
 
 } //.about-me
 
@@ -88,10 +93,6 @@
 	.about-me {
 
 		.content {
-
-			.left {
-				p.intro { padding: 0px 0px 20px 0px; }
-			} //.left
 
 			.right {
 				.sidebox {
