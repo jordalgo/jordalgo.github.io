@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jordanromedotcom-v5';
+const CACHE_NAME = 'jordanromedotcom-v6';
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -7,7 +7,7 @@ self.addEventListener('install', e => {
       return cache.addAll([
         '/',
         '/index.html',
-        'https://fonts.googleapis.com/css?family=Alegreya:400,900,700',
+        'https://fonts.googleapis.com/css?family=Alegreya:400,900,700|Alegreya+Sans:400,400italic,700,700italic',
         '/library/fonts/monika-webfont.woff',
         '/library/build/style.css',
         '/library/build/main.js',

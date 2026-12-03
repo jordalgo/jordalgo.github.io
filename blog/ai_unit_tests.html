@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Jordan Rome - Software Developer</title>
+<title>Unit Tests in the Age of LLMs | Jordan Rome</title>
+<meta name="description" content="Thoughts on how unit tests have changed now that LLMs write so much of our code." />
 <meta name="keywords" content="new york, software, coding, kernel" />
 <meta name="viewport" content="width=device-width" initial-scale=1.0; maximum-scale=1.0; user-scalable=0; />
 <meta content="application/xhtml+xml; charset=utf-8" http-equiv="content-type"../>
@@ -36,7 +37,7 @@
 <!--<script src="../library/scripts/vendor/picturefill.min.js"></script>-->
 </head>
 <body id="jrbody">
-    <h1 class="assistive-text">Jordan Rome, Software Developer</h1>
+    <p class="assistive-text">Jordan Rome, Software Developer</p>
     <nav class="access" role="navigation">
     <h3 class="assistive-text">Main Menu</h3>
     <div class="skip-link"><a class="assistive-text" href="#content" title="skip content">skip to content</a></div>
@@ -59,9 +60,10 @@
     </div>
 
     <div class="container blog">
+    <article>
         <section class="content content-intro">
     <div class="col left">
-      <h3>Unit Tests in the Age of LLMs</h3>
+      <h1 class="page-title">Unit Tests in the Age of LLMs</h1>
          <p class="blog-date">11.29.2026</p>
 
         <p class="intro">Unit tests used to be my friend. Now I look at them a bit askance (askew?) like they’ve started to do something or represent. It reminds me of a friend of mine in college who joined a fraternity. I didn’t think WE were the people who joined fraternities.</p>
@@ -79,14 +81,15 @@
 
 <p>I guarantee that if meat-proxy engineers are not reading their LLM generated code, they are reading their LLM generated tests even less. YET reviewer LLMs will often complain if a change doesn’t have added unit tests, which tickles me a bit like when my dog, Turkey, growls at his own tail. If the generated code is so trivial and throwaway then what is the point of the unit tests? In certain projects LLMs are smart enough to recognize if changing behavior and the subsequent unit test change results in a backward compatibility break and will flag this to the human or non-human orchestrator. But there are a lot of projects where this doesn’t matter and for these LLM generated unit tests feel especially ridiculous like a clock in hell. If the intention is for unit tests to be the spec and the guide for which LLMs generate the production code then they should be much less shitty than they are and we should be reviewing them and using them a lot more as the specs for “spec driven development” instead of shitty natural language.</p>
     </div>
-    <div class="col right">
+    <aside class="col right">
         <h4>Archive</h4>
         <div class="sidebox">
             <p>There will be more here when I actually write stuff</p>
         </div>
-    </div>
+    </aside>
     <a class="to-top" href="#jrbody">Back to Top</a>
 </section>
+    </article>
     </div>
 
 

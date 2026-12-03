@@ -57,7 +57,9 @@ h1 {
 	font-size: 1.6em;
 }
 
-h3 {
+// h1.page-title is the real page heading but keeps the h3 look.
+h3,
+h1.page-title {
 	font-size: 500%;
 	color: #000000;
 	text-transform: lowercase;
@@ -166,7 +168,7 @@ Screen Readers
 
 	html { font-size: 72%; }
 
-	h3 { line-height: 100%; margin-bottom: 10%; }
+	h3, h1.page-title { line-height: 100%; margin-bottom: 10%; }
 
 	.container {
 
