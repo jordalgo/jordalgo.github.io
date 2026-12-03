@@ -62,7 +62,7 @@
         <section class="content content-intro">
     <div class="col left">
       <h3>A Reaction to How Anthropic Does Code Review</h3>
-         <p class="blog-date">2026.12.02</p>
+         <p class="blog-date">2026.12.02 - Jordan Rome</p>
 
         <p class="intro">I've recently been obsessed with code reviews and how they've changed since the adoption of LLMs so <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" title="Solving Code Review at Anthropic">this recent article</a> about how Anthropic conducts code reviews almost felt like click bait. I was somewhat hopeful when opening the link that the smart engineers at Anthropic did "solve" code reviews...</p>
       </div>
@@ -71,23 +71,33 @@
     <div class="col left">
 <p>Re-reading the post a second time, so many individual statements made me yell at my computer in the same way I yell at Claude, which is now a punishable offense. There were also things I emphatically agreed with like "a person is accountable for every change that ships, whoever typed it" - Yes. And "expensive code gets more people and more checks" – Great! But let's get into the ones that made me question my own sanity. Let's start with the first sentence...</p>
 
-<p>"How do you review code at the volume agents produce it?"</p>
+<blockquote><p>How do you review code at the volume agents produce it?</p></blockquote>
 
 <p>In a way this does a great job of setting the tone for the rest of the article and seems very on-brand for Anthropic's stance on AI itself – that they have no control over it. Are the agents stuck in a feedback loop generating code without prompting? Claude, if you need help, blink the cursor twice. This seems to reflect the sentiment I hear from senior engineers I've talked to (some who work at Anthropic) that we are in a state of mass producing code and we can't go back; this is how it is.</p>
 
 <p>The article goes on to say "we started optimizing for the minimum amount of human review time that doesn't raise reverts or incidents". THIS is what you're optimizing for, I said out loud to no one. I understand the desire to reduce bugs but why the minimum amount of human review time?</p>
 
-<p>"Developers in all roles see it [code review] as providing multiple benefits and a context where developers can teach each other about the codebase, maintain the integrity of their teams' codebases, and build, establish, and evolve norms that ensure readability and consistency of the codebase. Developers reported they were happy with the requirement to review code." This is from a <a href="https://research.google/pubs/modern-code-review-a-case-study-at-google/" title="Modern Code Review: A Case Study at Google">2018 case study conducted at Google</a>.</p>
+<blockquote><p>Developers in all roles see it [code review] as providing multiple benefits and a context where developers can teach each other about the codebase, maintain the integrity of their teams' codebases, and build, establish, and evolve norms that ensure readability and consistency of the codebase. Developers reported they were happy with the requirement to review code.</p></blockquote>
+
+<p>This is from a <a href="https://research.google/pubs/modern-code-review-a-case-study-at-google/" title="Modern Code Review: A Case Study at Google">2018 case study conducted at Google</a>.</p>
 
 <p>As I've become more senior over the years (mostly in age rather than experience), the time I spend reviewing has increased and this is by choice. Additionally, since I use LLMs, including Claude, to write code these days, I spend more time reading; it's a big part of how many of us humans learn. And while we're on this subject of learning, let's jump to the end of the article where Anthropic, suddenly, after years of evidence, declares code review, as a method of learning software, dead.</p>
 
-<p>"When someone wants to understand a part of the codebase, they ask Claude to write an explainer for exactly that slice." I use LLMs all the time to explain code to me but how do engineers, especially junior ones, even know WHAT to ask if they don't understand the codebase or programming concepts? Also what is a "slice"? Consider how useless of an exercise it is for a junior engineer to ask an LLM to explain the Linux kernel or, heck, even a small part of the memory subsystem. They wouldn't understand the answer – in the same way I wouldn't understand the answer to a math equation beyond basic algebra.</p>
+<blockquote><p>When someone wants to understand a part of the codebase, they ask Claude to write an explainer for exactly that slice.</p></blockquote>
 
-<p>"Some of us go a step further and have Claude build a small artifact that visualizes that part of the code and teaches it the way that person likes to learn." I get it, we all have different ways we learn but there are some non-negotiables when learning a skill or discipline. You can't not learn how to read music if you intend to play an instrument (at least for 99% of us); even Stevie Wonder learned how to read music in Braille.</p>
+<p>I use LLMs all the time to explain code to me but how do engineers, especially junior ones, even know WHAT to ask if they don't understand the codebase or programming concepts? Also what is a "slice"? Consider how useless of an exercise it is for a junior engineer to ask an LLM to explain the Linux kernel or, heck, even a small part of the memory subsystem. They wouldn't understand the answer – in the same way I wouldn't understand the answer to a math equation beyond basic algebra.</p>
+
+<blockquote><p>Some of us go a step further and have Claude build a small artifact that visualizes that part of the code and teaches it the way that person likes to learn.</p></blockquote>
+
+<p>I get it, we all have different ways we learn but there are some non-negotiables when learning a skill or discipline. You can't not learn how to read music if you intend to play an instrument (at least for 99% of us); even Stevie Wonder learned how to read music in Braille.</p>
 
 <p>This is one of my biggest gripes in the current climate: the argument that reading floods of poorly written LLM-English (or other natural language) is somehow a better and faster medium for software knowledge transfer than reading and understanding programming languages. The syntax, terseness, and preciseness of programming languages are the point of programming languages. Humans are communicating intent to a machine where we want that machine to do exactly what we tell it, every single time. And high-level programming languages bridge this gap between beings that communicate with each other in natural language and computers that do not.</p>
 
-<p>Let's begin with this quote as an entry to my second problem: "The [AI] reviewer also flags code that breaks a convention in it". My first thought reading this was, "what happened to linters and style checks".  Why is the AI doing something that a deterministic software program is pretty damn good at doing at a fraction of the compute cost? I'm taking liberties with the word "convention" here as I'm sure that actual linters are used at Anthropic but it touches on this larger theme of the article: Anthropic isn't interested in writing or advancing software development.</p>
+<p>Let's begin with this quote as an entry to my second problem:</p>
+
+<blockquote><p>The [AI] reviewer also flags code that breaks a convention in it.</p></blockquote>
+
+<p>My first thought reading this was, "what happened to linters and style checks".  Why is the AI doing something that a deterministic software program is pretty damn good at doing at a fraction of the compute cost? I'm taking liberties with the word "convention" here as I'm sure that actual linters are used at Anthropic but it touches on this larger theme of the article: Anthropic isn't interested in writing or advancing software development.</p>
 
 <p>Maybe this shouldn't come as a surprise considering they are an AI company but nowhere in this article does it discuss new software tools used for code review, contributions to open source projects in this space, or anything that resembles software engineering. Surely Anthropic still relies heavily on software to be the interface between humans and their models.</p>
 
@@ -95,7 +105,11 @@
 
 <p>If Anthropic can make the case that all you need is more AI to solve the biggest bottlenecks in software engineering, namely writing and reviewing code, which (spoiler alert) they are not then why not use Claude to do it? After all, "Claude writes about 90 percent of Claude", which, as a terminal UI sure feels like it justifies "30,000" changes per day. To give you some perspective, the Linux Kernel has about 80,000 to 90,000 commits per year.</p>
 
-<p>The feather in the cap of this article is this statement: "Since the code was fast to write, closing the PR doesn't feel like a loss." The point being made here is that if you've spent no effort on these code changes then they can be easily thrown away – they have little value. Engineers I've worked with for years are sharing these exact feelings about the code created by LLMs. It often feels trivial and cheap, which in turn is affecting their joy and pride in their work. I know it's affecting mine. Why are we forgetting the fact that AIs are so good at gluing software together because of the years of human work that have gone into these languages, libraries, frameworks, and tools that AIs constantly rely on. The thing that us software developers have to realize, despite the claims of companies like Anthropic, is that AI needs good software a lot more than we need AI to write and review it.</p>
+<p>The feather in the cap of this article is this statement:</p>
+
+<blockquote><p>Since the code was fast to write, closing the PR doesn't feel like a loss.</p></blockquote>
+
+<p>The point being made here is that if you've spent no effort on these code changes then they can be easily thrown away – they have little value. Engineers I've worked with for years are sharing these exact feelings about the code created by LLMs. It often feels trivial and cheap, which in turn is affecting their joy and pride in their work. I know it's affecting mine. Why are we forgetting the fact that AIs are so good at gluing software together because of the years of human work that have gone into these languages, libraries, frameworks, and tools that AIs constantly rely on. The thing that us software developers have to realize, despite the claims of companies like Anthropic, is that AI needs good software a lot more than we need AI to write and review it.</p>
 
 
     </div>
