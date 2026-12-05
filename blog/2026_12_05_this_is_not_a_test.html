@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>This Is Not A Test: Software Testing in the Age of AI | Jordan Rome</title>
+<meta name="description" content="How we understand the purpose and goal of software testing in the age of AI and LLMs." />
+<meta name="keywords" content="new york, software, coding, kernel" />
+<meta name="viewport" content="width=device-width" initial-scale=1.0; maximum-scale=1.0; user-scalable=0; />
+<meta content="application/xhtml+xml; charset=utf-8" http-equiv="content-type"../>
+
+<!-- Web Application Manifest -->
+<link rel="manifest" href="../manifest.json">
+
+<!-- Add to homescreen for Chrome on Android -->
+<meta name="application-name" content="Jordan Rome">
+<link rel="icon" type="image/png" href="../favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="../favicon-16x16.png" sizes="16x16">
+
+<!-- Add to homescreen for Safari on iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Jordan Rome">
+<link rel="apple-touch-icon" sizes="120x120" href="../apple-touch-icon.png">
+<link rel="mask-icon" href="../safari-pinned-tab.svg" color="#ee5408">
+
+<!-- Tile icon for Win8 (144x144 + tile color) -->
+<meta name="msapplication-TileImage" content="../mstile-150x150.png">
+<meta name="msapplication-TileColor" content="#ee5408">
+
+<!-- Color the status bar on mobile devices (orange) -->
+<meta name="theme-color" content="#ee5408">
+
+<link rel="profile" href="https://gmpg.org/xfn/11" />
+<link href='https://fonts.googleapis.com/css?family=Alegreya:400,900,700|Alegreya+Sans:400,400italic,700,700italic' rel='stylesheet' type='text/css'>
+<link rel="stylesheet prefetch" type="text/css" media="all" href="../library/build/style.css" />
+<link rel="prefetch" href="../library/images/cover-image6.jpg">
+<!--<script>document.createElement( "picture" );</script>-->
+<!--<script src="../library/scripts/vendor/picturefill.min.js"></script>-->
+</head>
+<body id="jrbody">
+    <p class="assistive-text">Jordan Rome, Software Developer</p>
+    <nav class="access" role="navigation">
+    <h3 class="assistive-text">Main Menu</h3>
+    <div class="skip-link"><a class="assistive-text" href="#content" title="skip content">skip to content</a></div>
+    <a id="about-tab" href="blog.html"><span class="white">my</span> thoughts<span class="sub">ok, ok it's a blog</span></a>
+    <a id="work-tab" href="../index.html#my-work"><span class="white">os</span> work <span class="sub">current open source projects</span></a>
+    <a id="contact-tab" class="go-contact" href="../index.html#contact-me"><span class="white">make</span> contact<span class="sub">got a project in mind?</span></a>
+    <a id="mobile-social-button">social</a>
+    <div class="social-tab">
+        <div class="social-icons">
+            <a href="http://www.facebook.com/people/Jordan-Rome/28601117" id="facebook">facebook</a>
+            <a href="http://www.linkedin.com/pub/jordan-rome/30/bb5/147" id="linkedin">linkedin</a>
+            <a href="http://twitter.com/Jordalgo" id="twitter">twitter</a>
+            <a href="https://github.com/jordalgo" id="github">Git Hub</a>
+         </div>
+    </div>
+</nav>
+
+    <div class="logo-container">
+        <a id="logo" href="../index.html#jrbody" class="totop" title="Back to the top">JR Logo</a>
+    </div>
+
+    <div class="container blog">
+    <article>
+        <section class="content content-intro">
+    <div class="col left">
+      <h1 class="page-title">This Is Not A Test: Software Testing in the Age of AI</h1>
+         <p class="blog-date">2026.12.05 - Jordan Rome</p>
+
+        <p class="intro">Back in the “before times” when I wrote code by hand near the warm glow of a candlelight app, sometimes I would forget the tests. Then CI would fail or a disgruntled reviewer would yell at me. This was a good thing! I’ve lost track of how many times tests have saved me from introducing some broken code into production or even resulted in me completely re-thinking my implementation.</p>
+      </div>
+      </section>
+        <section class="content">
+    <div class="col left">
+<p>Tests prevent unexpected changes in functionality and are a means to validate the expected behavior of a function, a class, an app, etc. Good tests can catch a lot of bugs. Compilers, linters, QAs, type checkers, formal verification proofs, and, yes, AI can also catch bugs. If you have even a mildly complex piece of software the state space can be ginormous and thus require some or even all of these things. Though maybe, with AI, all we need is AI…</p>
+
+<p>These days when I prompt an LLM to write me some code, not only does it automatically run existing tests, if it can, but it updates and writes new ones too. However, the LLM doesn’t usually consider the meaning or history behind a test it modifies, unless asked. Its goal is to fulfill your request assuming you know what you want. It’s not good at saying “no”. More sophisticated agent frameworks will conduct adversarial reviews to eventually land on an implementation that tries to satisfy both the prompt and, if you’re lucky, the large goals for the project. I mostly see the former. Larger projects, especially ones that have seen a lot of contributors over the years, can have fuzzy, ambiguous goals so who’s to say what’s “correct”.</p>
+
+<p>I’ve read a lot of articles recently about the resurgence of spec-driven-development. Since the generation of code is now trivial then perhaps what the humans should be doing is outlining higher level goals that the agent should follow whenever it makes changes. At least this is how I understand it. For example, if I were developing a weather app, the first thing in my spec might be “opening the app displays the current temperature”. Now the spec doesn’t have to be in English (or another natural language), although some people think it should, but rather some runnable end-to-end tests that verify these behaviors.</p>
+
+<p>Establishing the most important goals for the software you’re building, if it’s not for play or fun, is good like creating blue prints before building a house. A weather app would be crap if it didn’t, at the very least, display the temperature. However, as more features get added and the more expectations one has in terms of performance, resource utilization, availability, accessibility, responsiveness, etc. the more this needs to be encoded into this spec, whatever form it takes. This can be combinatorially explosive. What you might be left with is either a gigantic document that LLMs have to re-read and re-interpret every time or an end-to-end test suite that can take hours or days to run – killing any development speed-up you may have gotten from AI to begin with. This is one of the reasons the famous <a href="https://martinfowler.com/articles/practical-test-pyramid.html" title="Testing Pyramid">“testing pyramid”</a> has end-to-end tests at the very top; they can be slow, expensive, and flaky. This is also why unit tests and type checking are at the bottom because they can give you some level of behavior coverage that’s fast, cheap, and reliable. This is something that hasn’t changed with AI.</p>
+
+<p>I’ve found that most LLMs write tests but, in my experience, they’re not good at it. LLM reviewers will often point out a lack of tests in submitted code, which is like when my dog growls at his own tail. LLMs write superfluous tests, implementation mirrors, tests that test the library that my function is calling, tests that are not separated, tests that don’t tell a story, the list goes on and on. Truthfully, this is on us, the humans. Writing tests is hard and there probably aren’t enough good examples that outweigh the bad ones so we’re seeing this reflected in LLM output. Compounded with this idea of humans not writing or reviewing code, we’re winding up with great test coverage but horrible tests that just burn CPU cycles and tokens. These bad tests also tend to re-enforce bugs and poor design decisions. Tests that can just be changed in mass without consideration for why they were added in the first place belong in the trash.</p>
+
+<p>If the current narrative is true: that code is fungible because LLMs write it so well and so quickly then what is the purpose of tests at all? Perhaps all you need is some list of high level priorities (this is sounding familiar) so the AI doesn’t transform your weather app into a dating app when you tell it to add a heat index. But this is why I’m skeptical of spec-drive-development, especially with natural language, which is ambiguous, imprecise, and emotional. You may have established the 100 most important things about your app but then the other 10,000 less important things might not work; severely degrading the quality. If only we had some kind of software verification paradigm…er…pyramid.</p>
+
+<p>I have to concede the numbers might be against me and the percentage of apps or pieces of software that require a high level of testing is low. However, they represent some of the most important software in the world and are used to inform and drive the practice of software development itself. So yes, maybe my little weather app doesn’t need tests but what if a million people started using it to make decisions about their lives? Is AI precise enough, consistent enough, efficient enough, reliable enough, cheap enough, that it can replace the entire software stack? I guess we’ll see.
+</p>
+
+<p>Here are some articles that helped inform this post:</p>
+<ul>
+  <li><a href="https://carlrippon.com/are-unit-tests-still-valuable-when-ai-writes-the-code/">Are Unit Tests Still Valuable When AI Writes the Code?</a></li>
+  <li><a href="https://www.greptile.com/content-library/testing-pyramid">What is the testing pyramid? Uses, benefits, and modern approaches</a></li>
+  <li><a href="https://folding-sky.com/blog/unit-tests-age-of-ai">Unit Tests in the Age of AI: Are They Working Against Us?</a></li>
+</ul>
+
+    </div>
+    <aside class="col right">
+        <h4>Archive</h4>
+        <div class="sidebox">
+            <ul>
+              <li><a href="2026_12_05_this_is_not_a_test.html" title="This Is Not A Test: Software Testing in the Age of AI">2026.12.05 - This Is Not A Test: Software Testing in the Age of AI</a></li>
+              <li><a href="2026_12_02_anthropic_code_reviews.html" title="A Reaction to How Anthropic Does Code Review">2026.12.02 - A Reaction to How Anthropic Does Code Review</a></li>
+            </ul>
+        </div>
+    </aside>
+    <a class="to-top" href="#jrbody">Back to Top</a>
+</section>
+    </article>
+    </div>
+
+
+
+
+    <script src="../library/build/main.js"></script>
+    <script>
+      // The service worker serves cached files first, so keep it off in local dev.
+      if('serviceWorker' in navigator && location.hostname === 'localhost') {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          registrations.forEach(function(registration) { registration.unregister(); });
+        });
+      } else if('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+        .then(function(registration) {
+          console.log('Service Worker Registered');
+        });
+
+        navigator.serviceWorker.ready.then(function(registration) {
+          console.log('Service Worker Ready');
+        });
+      }
+    </script>
+</body>
+</html>
